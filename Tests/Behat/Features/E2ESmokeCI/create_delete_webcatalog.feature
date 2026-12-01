@@ -24,15 +24,6 @@ Feature: Create delete webcatalog
     And I save form
     Then I should see "Content Node has been saved" flash message
 
-    When go to System/ Configuration
-    And follow "System Configuration/Websites/Routing" on configuration sidebar
-    And uncheck "Use default" for "Web Catalog" field
-    And I save setting
-    And I fill form with:
-      | Web Catalog | e2e Catalog |
-    And I save setting
-    Then I should see "Configuration saved" flash message
-
     When I go to Products/ Master Catalog
     And I click "All Products"
     And I click "Create Subcategory"
@@ -101,6 +92,16 @@ Feature: Create delete webcatalog
       | Short Description | Product_Short_Description   |
     And save and close form
     Then I should see "Product has been saved" flash message
+
+  Scenario: Assign the web catalog to the website after all content nodes and products exist
+    When go to System/ Configuration
+    And follow "System Configuration/Websites/Routing" on configuration sidebar
+    And uncheck "Use default" for "Web Catalog" field
+    And I save setting
+    And I fill form with:
+      | Web Catalog | e2e Catalog |
+    And I save setting
+    Then I should see "Configuration saved" flash message
 
   Scenario: Frontend filters check
     Given I proceed as the User
